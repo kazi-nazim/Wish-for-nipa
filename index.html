@@ -1,1 +1,960 @@
 
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Nipa — My Universe 2027 ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --pink:#ff9cdb;
+ --purple:#a98cff;
+ --gold:#ffe5a0;
+}
+
+body{
+ background:#070817;
+ color:white;
+ font-family:Georgia,"Noto Serif Bengali",serif;
+ overflow-x:hidden;
+}
+
+button{font-family:inherit;cursor:pointer}
+
+#stars{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:0;
+ pointer-events:none;
+}
+
+.aurora{
+ position:fixed;
+ width:100%;
+ height:100%;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ background:
+ radial-gradient(ellipse at 20% 20%,#42287955,transparent 50%),
+ radial-gradient(ellipse at 80% 65%,#183b7155,transparent 50%),
+ radial-gradient(ellipse at 50% 100%,#71204b44,transparent 50%);
+ animation:aurora 10s ease-in-out infinite alternate;
+}
+
+@keyframes aurora{
+ to{filter:hue-rotate(65deg);transform:scale(1.1)}
+}
+
+.screen{
+ position:relative;
+ z-index:2;
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:35px 18px;
+}
+
+.hidden{display:none!important}
+
+.eyebrow{
+ letter-spacing:5px;
+ font-size:11px;
+ color:#d8b7ff;
+ margin-bottom:22px;
+}
+
+.title{
+ font-size:clamp(35px,9vw,75px);
+ line-height:1.25;
+ background:linear-gradient(120deg,#fff,#ff9cdb,#b5a5ff,#ffe5a0);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 0 20px #a45bff66);
+}
+
+.description{
+ max-width:500px;
+ margin:20px auto;
+ color:#d9d3f5;
+ line-height:2;
+ font-size:16px;
+}
+
+.enterBtn{
+ padding:16px 30px;
+ border:1px solid #ffb6e5;
+ background:#ffffff10;
+ color:white;
+ border-radius:50px;
+ backdrop-filter:blur(15px);
+ box-shadow:0 0 30px #c45dff44;
+ font-size:16px;
+ transition:.4s;
+}
+
+.enterBtn:hover{
+ background:#ff9cdb33;
+ transform:scale(1.08);
+ box-shadow:0 0 40px #ff70c9;
+}
+
+/* GALAXY INTRO */
+
+.portal{
+ width:190px;
+ height:190px;
+ border-radius:50%;
+ position:relative;
+ margin:40px 0;
+ background:radial-gradient(circle,#ffb4e3 0%,#9d57ff 15%,#33236e 42%,transparent 70%);
+ box-shadow:0 0 40px #9f65ff,0 0 100px #7936c9;
+ animation:portal 4s infinite alternate;
+}
+
+.portal:before,.portal:after{
+ content:"";
+ position:absolute;
+ inset:-20px;
+ border:1px solid #d8a8ff99;
+ border-radius:50%;
+ transform:rotateX(70deg);
+ animation:spin 8s linear infinite;
+}
+
+.portal:after{
+ inset:-35px;
+ transform:rotateY(70deg);
+ animation-duration:12s;
+}
+
+@keyframes portal{
+ to{transform:scale(1.12);filter:hue-rotate(35deg)}
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+/* HERO */
+
+.hero{
+ min-height:90vh;
+}
+
+.hero h1{
+ font-size:clamp(40px,10vw,85px);
+ background:linear-gradient(90deg,#fff,#ffaddd,#a995ff);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.hero .year{
+ font-size:clamp(65px,18vw,130px);
+ font-weight:bold;
+ color:#ffe4ae;
+ text-shadow:0 0 25px #ffbe72,0 0 65px #ff7cbb;
+ letter-spacing:8px;
+}
+
+.tag{
+ color:#d4c7f6;
+ letter-spacing:4px;
+ margin:15px;
+ font-size:12px;
+}
+
+/* ORBIT GALLERY */
+
+.gallerySection{
+ min-height:100vh;
+ padding-top:70px;
+ padding-bottom:80px;
+}
+
+.heading{
+ font-size:clamp(28px,7vw,45px);
+ color:#f3caff;
+ margin-bottom:15px;
+}
+
+.galleryText{
+ color:#c9c0e6;
+ margin-bottom:20px;
+ line-height:1.8;
+}
+
+.orbit{
+ position:relative;
+ width:min(88vw,460px);
+ height:min(88vw,460px);
+ max-height:460px;
+ margin:50px auto;
+ perspective:1000px;
+ transform-style:preserve-3d;
+}
+
+.orbitRing{
+ position:absolute;
+ inset:8%;
+ border:1px solid #b78cff55;
+ border-radius:50%;
+ transform:rotateX(65deg);
+ box-shadow:0 0 30px #9d6bff22;
+}
+
+.orbitRing.two{
+ inset:0;
+ transform:rotateY(65deg);
+ border-color:#ff9cdb55;
+}
+
+.orbitCenter{
+ position:absolute;
+ width:125px;
+ height:125px;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ border-radius:50%;
+ background:radial-gradient(circle,#fff2fa,#f69bdb 20%,#a34cff 65%,transparent);
+ box-shadow:0 0 45px #c56cff;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:38px;
+}
+
+.orbitItems{
+ position:absolute;
+ inset:0;
+ animation:orbitRotate 32s linear infinite;
+ transform-style:preserve-3d;
+}
+
+.orbit:hover .orbitItems{
+ animation-play-state:paused;
+}
+
+@keyframes orbitRotate{
+ to{transform:rotate(360deg)}
+}
+
+.orbitPhoto{
+ position:absolute;
+ width:clamp(85px,23vw,118px);
+ height:clamp(115px,30vw,150px);
+ padding:5px;
+ border-radius:13px;
+ background:linear-gradient(135deg,#fff,#e8a9ff,#ffb3d9);
+ box-shadow:0 0 25px #d66bff88;
+ transform-style:preserve-3d;
+ cursor:pointer;
+ transition:.4s;
+}
+
+.orbitPhoto img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ border-radius:9px;
+ display:block;
+}
+
+.orbitPhoto:nth-child(1){top:0;left:50%;transform:translateX(-50%) rotateY(15deg)}
+.orbitPhoto:nth-child(2){top:22%;right:0;transform:rotateY(-20deg)}
+.orbitPhoto:nth-child(3){bottom:8%;right:9%;transform:rotateY(15deg)}
+.orbitPhoto:nth-child(4){bottom:0;left:50%;transform:translateX(-50%) rotateY(-15deg)}
+.orbitPhoto:nth-child(5){bottom:22%;left:0;transform:rotateY(20deg)}
+.orbitPhoto:nth-child(6){top:22%;left:0;transform:rotateY(-15deg)}
+
+.orbitPhoto:hover{
+ box-shadow:0 0 45px #ff9cdb;
+}
+
+/* MEMORY CARDS */
+
+.memories{
+ width:100%;
+ max-width:950px;
+ margin:45px auto;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:17px;
+}
+
+.memory{
+ position:relative;
+ overflow:hidden;
+ height:220px;
+ border-radius:17px;
+ border:1px solid #d7a9ff77;
+ background:#ffffff10;
+ box-shadow:0 10px 35px #0006;
+ transition:.5s;
+ cursor:pointer;
+}
+
+.memory:nth-child(odd){transform:translateY(12px)}
+
+.memory:hover{
+ transform:translateY(-12px) scale(1.04);
+ box-shadow:0 0 30px #bb72ff88;
+}
+
+.memory img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:1s;
+}
+
+.memory:hover img{transform:scale(1.16)}
+
+.memory label{
+ position:absolute;
+ bottom:0;
+ left:0;
+ width:100%;
+ padding:20px 5px 12px;
+ background:linear-gradient(transparent,#090617);
+ color:#fff;
+ font-size:13px;
+}
+
+/* IMAGE VIEWER */
+
+.viewer{
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:#05020deF;
+ display:none;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+
+.viewer.active{display:flex}
+
+.viewer img{
+ max-width:90%;
+ max-height:80vh;
+ object-fit:contain;
+ border:3px solid #d8a8ff;
+ border-radius:15px;
+ box-shadow:0 0 45px #bb67ff;
+}
+
+.close{
+ position:absolute;
+ top:25px;
+ right:25px;
+ background:#ffffff22;
+ color:white;
+ border:1px solid #fff8;
+ border-radius:50%;
+ width:42px;
+ height:42px;
+ font-size:23px;
+}
+
+/* COUNTDOWN */
+
+.countdown{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin:30px 0;
+}
+
+.unit{
+ min-width:70px;
+ padding:15px 10px;
+ background:#ffffff0d;
+ border:1px solid #c49cff88;
+ border-radius:13px;
+ box-shadow:0 0 20px #7d45ba33;
+}
+
+.unit span{
+ display:block;
+ font-size:27px;
+ color:#ffd3ed;
+}
+
+.unit small{
+ color:#cfc2ed;
+}
+
+/* LETTER */
+
+.letter{
+ width:100%;
+ max-width:650px;
+ padding:35px 23px;
+ border:1px solid #c99bff88;
+ border-radius:25px;
+ background:linear-gradient(135deg,#ffffff12,#c276ff14);
+ box-shadow:0 0 50px #a05aff22;
+ backdrop-filter:blur(15px);
+ margin:30px auto;
+}
+
+.letter h2{
+ color:#ffc5e9;
+ margin-bottom:20px;
+}
+
+.letter p{
+ line-height:2.1;
+ color:#e4dcfa;
+ margin:15px 0;
+}
+
+.letter .promise{
+ color:#ffb4e2;
+ font-size:20px;
+ margin:25px 0;
+}
+
+/* FIREWORKS */
+
+#fireworks{
+ position:fixed;
+ inset:0;
+ z-index:5;
+ pointer-events:none;
+ width:100%;
+ height:100%;
+}
+
+footer{
+ padding:40px 15px;
+ line-height:2;
+ color:#d6c4ef;
+ position:relative;
+ z-index:2;
+}
+
+@media(max-width:500px){
+ .orbit{width:90vw;height:90vw}
+ .memories{grid-template-columns:repeat(2,1fr)}
+ .memory{height:190px}
+ .letter{padding:25px 17px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="fireworks"></canvas>
+<div class="aurora"></div>
+
+
+<!-- ENTRANCE -->
+
+<section class="screen" id="intro">
+
+ <div class="eyebrow">A UNIVERSE CREATED FOR ONE SOUL</div>
+
+ <div class="portal"></div>
+
+ <h1 class="title">Nipa's Universe</h1>
+
+ <p class="description">
+  এই বিশাল মহাবিশ্বে কোটি কোটি তারা আছে,<br>
+  কিন্তু আমার কাছে সবচেয়ে সুন্দর আলোটি তুমি। ❤️
+ </p>
+
+ <button class="enterBtn" onclick="enterUniverse()">
+  ✨ Enter My Universe
+ </button>
+
+</section>
+
+
+<!-- MAIN -->
+
+<div id="main" style="display:none">
+
+<section class="screen hero">
+
+ <div class="eyebrow">A NEW CHAPTER • A NEW BEGINNING</div>
+
+ <h1>Happy New Year</h1>
+
+ <div class="year">2027</div>
+
+ <h2 style="color:#ffd0ed;margin:15px">
+  My One And Only Nipa ❤️
+ </h2>
+
+ <p class="description">
+  নতুন বছরের প্রথম আলোটা তোমার জন্য।<br>
+  আমার প্রতিটি আগামীতে তোমাকেই চাই।
+ </p>
+
+ <div class="countdown">
+  <div class="unit"><span id="days">00</span><small>Days</small></div>
+  <div class="unit"><span id="hours">00</span><small>Hours</small></div>
+  <div class="unit"><span id="minutes">00</span><small>Minutes</small></div>
+  <div class="unit"><span id="seconds">00</span><small>Seconds</small></div>
+ </div>
+
+ <p id="countText" class="tag">COUNTING DOWN TO 2027</p>
+
+</section>
+
+
+<!-- 3D ORBIT -->
+
+<section class="gallerySection">
+
+ <h2 class="heading">Your Little Galaxy 🌌</h2>
+
+ <p class="galleryText">
+  আমার পৃথিবীর কেন্দ্রবিন্দু তুমি।<br>
+  আর আমার সব স্মৃতি তোমাকে ঘিরেই।
+ </p>
+
+ <div class="orbit">
+
+  <div class="orbitRing"></div>
+  <div class="orbitRing two"></div>
+
+  <div class="orbitCenter">❤️</div>
+
+  <div class="orbitItems">
+
+   <div class="orbitPhoto" onclick="viewPhoto('nipa1.jpg')">
+    <img src="nipa1.jpg" alt="Nipa">
+   </div>
+
+   <div class="orbitPhoto" onclick="viewPhoto('nipa2.jpg')">
+    <img src="nipa2.jpg" alt="Nipa">
+   </div>
+
+   <div class="orbitPhoto" onclick="viewPhoto('nipa3.jpg')">
+    <img src="nipa3.jpg" alt="Nipa">
+   </div>
+
+   <div class="orbitPhoto" onclick="viewPhoto('nipa4.jpg')">
+    <img src="nipa4.jpg" alt="Nipa">
+   </div>
+
+   <div class="orbitPhoto" onclick="viewPhoto('nipa5.jpg')">
+    <img src="nipa5.jpg" alt="Nipa">
+   </div>
+
+   <div class="orbitPhoto" onclick="viewPhoto('nipa6.jpg')">
+    <img src="nipa6.jpg" alt="Nipa">
+   </div>
+
+  </div>
+
+ </div>
+
+ <p class="tag">SIX MEMORIES • ONE BEAUTIFUL PERSON</p>
+
+</section>
+
+
+<!-- PHOTO MEMORIES -->
+
+<section class="gallerySection">
+
+ <h2 class="heading">A Universe Of Memories</h2>
+
+ <p class="galleryText">
+  তোমার প্রতিটি ছবি আমার কাছে একেকটা সুন্দর গল্প। ❤️<br>
+  ছবিতে ক্লিক করে বড় করে দেখো।
+ </p>
+
+ <div class="memories">
+
+  <div class="memory" onclick="viewPhoto('nipa1.jpg')">
+   <img src="nipa1.jpg" alt="Nipa photo 1">
+   <label>My Favorite Person ✨</label>
+  </div>
+
+  <div class="memory" onclick="viewPhoto('nipa2.jpg')">
+   <img src="nipa2.jpg" alt="Nipa photo 2">
+   <label>My Happiness 💜</label>
+  </div>
+
+  <div class="memory" onclick="viewPhoto('nipa3.jpg')">
+   <img src="nipa3.jpg" alt="Nipa photo 3">
+   <label>Beautiful Memories 🌸</label>
+  </div>
+
+  <div class="memory" onclick="viewPhoto('nipa4.jpg')">
+   <img src="nipa4.jpg" alt="Nipa photo 4">
+   <label>My Sunshine ☀️</label>
+  </div>
+
+  <div class="memory" onclick="viewPhoto('nipa5.jpg')">
+   <img src="nipa5.jpg" alt="Nipa photo 5">
+   <label>My Special One ❤️</label>
+  </div>
+
+  <div class="memory" onclick="viewPhoto('nipa6.jpg')">
+   <img src="nipa6.jpg" alt="Nipa photo 6">
+   <label>My Forever Love 💍</label>
+  </div>
+
+  <div class="memory" onclick="viewPhoto('nipa7.jpg')">
+   <img src="nipa7.jpg" alt="Nipa photo 7">
+   <label>My Beautiful World 🌎</label>
+  </div>
+
+  <div class="memory" onclick="viewPhoto('nipa8.jpg')">
+   <img src="nipa8.jpg" alt="Nipa photo 8">
+   <label>Only You 💖</label>
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- LETTER -->
+
+<section class="screen">
+
+ <div class="letter">
+
+  <div class="eyebrow">A MESSAGE FROM MY HEART</div>
+
+  <h2>Dear Nipa, 💌</h2>
+
+  <p>
+   নতুন বছরের শুরুতে তোমাকে কিছু কথা বলতে চাই।
+  </p>
+
+  <p>
+   জানো, পৃথিবীতে অনেক সুন্দর জিনিস আছে।
+   আকাশের তারা, চাঁদের আলো, ফুলের সৌন্দর্য—
+   কিন্তু আমার কাছে সবচেয়ে সুন্দর অনুভূতিটা হলো
+   তোমাকে আমার জীবনে পাওয়া।
+  </p>
+
+  <p>
+   আমি চাই ২০২৭ তোমার জীবনে অসংখ্য আনন্দ,
+   সফলতা, শান্তি আর সুন্দর মুহূর্ত নিয়ে আসুক।
+  </p>
+
+  <p>
+   হয়তো সবসময় তোমার পাশে থাকতে পারি না,
+   কিন্তু আমার প্রতিটি দোয়া আর ভালোবাসায়
+   তুমি সবসময় আছো।
+  </p>
+
+  <div class="promise">
+   "বছর বদলাবে, সময় বদলাবে,<br>
+   কিন্তু তোমাকে নিয়ে আমার স্বপ্ন বদলাবে না।" ❤️
+  </div>
+
+  <p>
+   নতুন বছরের প্রতিটি সকালে তোমার হাসি দেখতে চাই।
+   তোমার সাথে আরও হাজারো স্মৃতি তৈরি করতে চাই।
+  </p>
+
+  <h2>I Love You, Nipa ❤️</h2>
+
+  <p>Happy New Year 2027, My Love!</p>
+
+ </div>
+
+ <button class="enterBtn" onclick="specialMessage()">
+  ✨ One Last Secret
+ </button>
+
+ <div id="secret" style="display:none;max-width:500px;line-height:2;color:#ffd0ee">
+  <h2>My Universe Is You 💜</h2>
+  <p>
+   এই পৃথিবীতে আমার সবচেয়ে সুন্দর গন্তব্য
+   কোনো জায়গা নয়—তুমি।<br>
+   Forever and Always. ❤️
+  </p>
+ </div>
+
+</section>
+
+
+<footer>
+ MADE WITH LOVE, UNDER A BILLION STARS ✨<br>
+ ONLY FOR NIPA ❤️<br>
+ WELCOME 2027
+</footer>
+
+</div>
+
+
+<!-- IMAGE VIEWER -->
+
+<div class="viewer" id="viewer" onclick="closeViewer()">
+ <button class="close">×</button>
+ <img id="largePhoto" src="" alt="Nipa full photo">
+</div>
+
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+// ENTER UNIVERSE
+
+function enterUniverse(){
+
+ document.getElementById("intro").style.display="none";
+ document.getElementById("main").style.display="block";
+
+ const music=document.getElementById("music");
+ music.play().catch(()=>{});
+
+ startFireworks();
+
+ window.scrollTo(0,0);
+
+}
+
+
+// PHOTO VIEWER
+
+function viewPhoto(src){
+
+ document.getElementById("largePhoto").src=src;
+ document.getElementById("viewer").classList.add("active");
+
+}
+
+function closeViewer(){
+
+ document.getElementById("viewer").classList.remove("active");
+
+}
+
+
+// SECRET
+
+function specialMessage(){
+
+ document.getElementById("secret").style.display="block";
+
+ document.getElementById("secret").scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+
+}
+
+
+// COUNTDOWN
+
+const target=new Date("2027-01-01T00:00:00");
+
+function updateCountdown(){
+
+ const diff=target-new Date();
+
+ if(diff<=0){
+
+  ["days","hours","minutes","seconds"].forEach(id=>{
+   document.getElementById(id).innerText="00";
+  });
+
+  document.getElementById("countText").innerText=
+   "HAPPY NEW YEAR 2027, NIPA! ❤️";
+
+  return;
+ }
+
+ document.getElementById("days").innerText=
+  Math.floor(diff/86400000);
+
+ document.getElementById("hours").innerText=
+  Math.floor(diff/3600000)%24;
+
+ document.getElementById("minutes").innerText=
+  Math.floor(diff/60000)%60;
+
+ document.getElementById("seconds").innerText=
+  Math.floor(diff/1000)%60;
+
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+
+// STAR FIELD
+
+const starCanvas=document.getElementById("stars");
+const sctx=starCanvas.getContext("2d");
+
+let stars=[];
+
+function resizeStars(){
+
+ starCanvas.width=innerWidth;
+ starCanvas.height=innerHeight;
+
+ stars=Array.from({length:130},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*1.7+.3,
+  a:Math.random(),
+  speed:Math.random()*.015+.003
+ }));
+
+}
+
+function drawStars(){
+
+ sctx.clearRect(0,0,starCanvas.width,starCanvas.height);
+
+ stars.forEach(s=>{
+
+  s.a+=s.speed;
+  let alpha=.35+Math.abs(Math.sin(s.a))*.65;
+
+  sctx.fillStyle=`rgba(255,230,255,${alpha})`;
+  sctx.beginPath();
+  sctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  sctx.fill();
+
+ });
+
+ requestAnimationFrame(drawStars);
+
+}
+
+resizeStars();
+drawStars();
+addEventListener("resize",resizeStars);
+
+
+// FIREWORKS
+
+const fireCanvas=document.getElementById("fireworks");
+const fctx=fireCanvas.getContext("2d");
+
+let particles=[];
+let fireworksRunning=false;
+
+function resizeFireworks(){
+
+ fireCanvas.width=innerWidth;
+ fireCanvas.height=innerHeight;
+
+}
+
+resizeFireworks();
+addEventListener("resize",resizeFireworks);
+
+function burst(x,y){
+
+ const colors=["#ff9cdb","#bca1ff","#ffe6a6","#ffffff"];
+
+ for(let i=0;i<65;i++){
+
+  const angle=Math.random()*Math.PI*2;
+  const speed=Math.random()*4+1;
+
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:1,
+   color:colors[Math.floor(Math.random()*colors.length)]
+  });
+
+ }
+
+}
+
+function drawFireworks(){
+
+ if(!fireworksRunning)return;
+
+ fctx.clearRect(0,0,fireCanvas.width,fireCanvas.height);
+
+ particles.forEach((p,i)=>{
+
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=.025;
+  p.life-=.012;
+
+  fctx.globalAlpha=Math.max(0,p.life);
+  fctx.fillStyle=p.color;
+  fctx.beginPath();
+  fctx.arc(p.x,p.y,2.2,0,Math.PI*2);
+  fctx.fill();
+
+  if(p.life<=0)particles.splice(i,1);
+
+ });
+
+ fctx.globalAlpha=1;
+
+ requestAnimationFrame(drawFireworks);
+
+}
+
+function startFireworks(){
+
+ if(fireworksRunning)return;
+
+ fireworksRunning=true;
+
+ drawFireworks();
+
+ function randomBurst(){
+
+  if(!fireworksRunning)return;
+
+  burst(
+   Math.random()*innerWidth,
+   Math.random()*innerHeight*.55
+  );
+
+  setTimeout(randomBurst,1400+Math.random()*1300);
+
+ }
+
+ randomBurst();
+
+}
+
+</script>
+
+</body>
+</html>
