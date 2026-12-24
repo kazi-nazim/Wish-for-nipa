@@ -1,11 +1,11 @@
 
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Nipa — My Universe 2027 ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070817">
+<title>Nipa's Universe 2027 ❤️</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -16,6 +16,8 @@
  --gold:#ffe5a0;
 }
 
+html{scroll-behavior:smooth}
+
 body{
  background:#070817;
  color:white;
@@ -25,19 +27,19 @@ body{
 
 button{font-family:inherit;cursor:pointer}
 
-#stars{
+#stars,#fireworks{
  position:fixed;
  inset:0;
  width:100%;
  height:100%;
- z-index:0;
  pointer-events:none;
 }
 
+#stars{z-index:0}
+#fireworks{z-index:5}
+
 .aurora{
  position:fixed;
- width:100%;
- height:100%;
  inset:0;
  z-index:0;
  pointer-events:none;
@@ -52,9 +54,12 @@ button{font-family:inherit;cursor:pointer}
  to{filter:hue-rotate(65deg);transform:scale(1.1)}
 }
 
-.screen{
+.screen,.gallerySection,footer{
  position:relative;
  z-index:2;
+}
+
+.screen{
  min-height:100vh;
  display:flex;
  flex-direction:column;
@@ -67,7 +72,7 @@ button{font-family:inherit;cursor:pointer}
 .hidden{display:none!important}
 
 .eyebrow{
- letter-spacing:5px;
+ letter-spacing:4px;
  font-size:11px;
  color:#d8b7ff;
  margin-bottom:22px;
@@ -80,7 +85,6 @@ button{font-family:inherit;cursor:pointer}
  background-clip:text;
  -webkit-background-clip:text;
  color:transparent;
- filter:drop-shadow(0 0 20px #a45bff66);
 }
 
 .description{
@@ -109,7 +113,7 @@ button{font-family:inherit;cursor:pointer}
  box-shadow:0 0 40px #ff70c9;
 }
 
-/* GALAXY INTRO */
+/* GALAXY PORTAL */
 
 .portal{
  width:190px;
@@ -117,7 +121,7 @@ button{font-family:inherit;cursor:pointer}
  border-radius:50%;
  position:relative;
  margin:40px 0;
- background:radial-gradient(circle,#ffb4e3 0%,#9d57ff 15%,#33236e 42%,transparent 70%);
+ background:radial-gradient(circle,#ffb4e3,#9d57ff 20%,#33236e 42%,transparent 70%);
  box-shadow:0 0 40px #9f65ff,0 0 100px #7936c9;
  animation:portal 4s infinite alternate;
 }
@@ -134,7 +138,6 @@ button{font-family:inherit;cursor:pointer}
 
 .portal:after{
  inset:-35px;
- transform:rotateY(70deg);
  animation-duration:12s;
 }
 
@@ -148,9 +151,7 @@ button{font-family:inherit;cursor:pointer}
 
 /* HERO */
 
-.hero{
- min-height:90vh;
-}
+.hero{min-height:100vh}
 
 .hero h1{
  font-size:clamp(40px,10vw,85px);
@@ -160,7 +161,7 @@ button{font-family:inherit;cursor:pointer}
  color:transparent;
 }
 
-.hero .year{
+.year{
  font-size:clamp(65px,18vw,130px);
  font-weight:bold;
  color:#ffe4ae;
@@ -175,12 +176,38 @@ button{font-family:inherit;cursor:pointer}
  font-size:12px;
 }
 
-/* ORBIT GALLERY */
+/* COUNTDOWN */
+
+.countdown{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin:30px 0;
+}
+
+.unit{
+ min-width:70px;
+ padding:15px 10px;
+ background:#ffffff0d;
+ border:1px solid #c49cff88;
+ border-radius:13px;
+}
+
+.unit span{
+ display:block;
+ font-size:27px;
+ color:#ffd3ed;
+}
+
+.unit small{color:#cfc2ed}
+
+/* GALLERY */
 
 .gallerySection{
  min-height:100vh;
- padding-top:70px;
- padding-bottom:80px;
+ padding:75px 18px;
+ text-align:center;
 }
 
 .heading{
@@ -195,11 +222,12 @@ button{font-family:inherit;cursor:pointer}
  line-height:1.8;
 }
 
+/* 3D ORBIT */
+
 .orbit{
  position:relative;
  width:min(88vw,460px);
  height:min(88vw,460px);
- max-height:460px;
  margin:50px auto;
  perspective:1000px;
  transform-style:preserve-3d;
@@ -259,7 +287,6 @@ button{font-family:inherit;cursor:pointer}
  border-radius:13px;
  background:linear-gradient(135deg,#fff,#e8a9ff,#ffb3d9);
  box-shadow:0 0 25px #d66bff88;
- transform-style:preserve-3d;
  cursor:pointer;
  transition:.4s;
 }
@@ -272,12 +299,12 @@ button{font-family:inherit;cursor:pointer}
  display:block;
 }
 
-.orbitPhoto:nth-child(1){top:0;left:50%;transform:translateX(-50%) rotateY(15deg)}
-.orbitPhoto:nth-child(2){top:22%;right:0;transform:rotateY(-20deg)}
-.orbitPhoto:nth-child(3){bottom:8%;right:9%;transform:rotateY(15deg)}
-.orbitPhoto:nth-child(4){bottom:0;left:50%;transform:translateX(-50%) rotateY(-15deg)}
-.orbitPhoto:nth-child(5){bottom:22%;left:0;transform:rotateY(20deg)}
-.orbitPhoto:nth-child(6){top:22%;left:0;transform:rotateY(-15deg)}
+.orbitPhoto:nth-child(1){top:0;left:50%;transform:translateX(-50%)}
+.orbitPhoto:nth-child(2){top:22%;right:0}
+.orbitPhoto:nth-child(3){bottom:8%;right:9%}
+.orbitPhoto:nth-child(4){bottom:0;left:50%;transform:translateX(-50%)}
+.orbitPhoto:nth-child(5){bottom:22%;left:0}
+.orbitPhoto:nth-child(6){top:22%;left:0}
 
 .orbitPhoto:hover{
  box-shadow:0 0 45px #ff9cdb;
@@ -329,17 +356,17 @@ button{font-family:inherit;cursor:pointer}
  width:100%;
  padding:20px 5px 12px;
  background:linear-gradient(transparent,#090617);
- color:#fff;
+ color:white;
  font-size:13px;
 }
 
-/* IMAGE VIEWER */
+/* PHOTO VIEWER */
 
 .viewer{
  position:fixed;
  inset:0;
  z-index:30;
- background:#05020deF;
+ background:#05020def;
  display:none;
  justify-content:center;
  align-items:center;
@@ -370,36 +397,7 @@ button{font-family:inherit;cursor:pointer}
  font-size:23px;
 }
 
-/* COUNTDOWN */
-
-.countdown{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:12px;
- margin:30px 0;
-}
-
-.unit{
- min-width:70px;
- padding:15px 10px;
- background:#ffffff0d;
- border:1px solid #c49cff88;
- border-radius:13px;
- box-shadow:0 0 20px #7d45ba33;
-}
-
-.unit span{
- display:block;
- font-size:27px;
- color:#ffd3ed;
-}
-
-.unit small{
- color:#cfc2ed;
-}
-
-/* LETTER */
+/* LOVE LETTER */
 
 .letter{
  width:100%;
@@ -430,24 +428,32 @@ button{font-family:inherit;cursor:pointer}
  margin:25px 0;
 }
 
-/* FIREWORKS */
-
-#fireworks{
- position:fixed;
- inset:0;
- z-index:5;
- pointer-events:none;
- width:100%;
- height:100%;
-}
-
 footer{
  padding:40px 15px;
  line-height:2;
  color:#d6c4ef;
- position:relative;
- z-index:2;
+ text-align:center;
 }
+
+/* MUSIC BUTTON */
+
+.musicBtn{
+ position:fixed;
+ bottom:22px;
+ right:18px;
+ z-index:40;
+ padding:12px 18px;
+ border-radius:50px;
+ border:1px solid #ffb6e5;
+ background:#301447dd;
+ color:white;
+ box-shadow:0 0 20px #c45dff66;
+ backdrop-filter:blur(10px);
+ font-size:13px;
+ display:none;
+}
+
+.musicBtn.show{display:block}
 
 @media(max-width:500px){
  .orbit{width:90vw;height:90vw}
@@ -458,9 +464,9 @@ footer{
 
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{
-  animation-duration:.01ms!important;
-  animation-iteration-count:1!important;
-  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
  }
 }
 </style>
@@ -472,8 +478,7 @@ footer{
 <canvas id="fireworks"></canvas>
 <div class="aurora"></div>
 
-
-<!-- ENTRANCE -->
+<!-- INTRO -->
 
 <section class="screen" id="intro">
 
@@ -484,18 +489,17 @@ footer{
  <h1 class="title">Nipa's Universe</h1>
 
  <p class="description">
-  এই বিশাল মহাবিশ্বে কোটি কোটি তারা আছে,<br>
-  কিন্তু আমার কাছে সবচেয়ে সুন্দর আলোটি তুমি। ❤️
+  এই বিশাল মহাবিশ্বে কোটি কোটি তারা আছে,<br>
+  কিন্তু আমার কাছে সবচেয়ে সুন্দর আলোটি তুমি। ❤️
  </p>
 
  <button class="enterBtn" onclick="enterUniverse()">
-  ✨ Enter My Universe
+  ✨ Enter My Universe
  </button>
 
 </section>
 
-
-<!-- MAIN -->
+<!-- MAIN WEBSITE -->
 
 <div id="main" style="display:none">
 
@@ -508,78 +512,75 @@ footer{
  <div class="year">2027</div>
 
  <h2 style="color:#ffd0ed;margin:15px">
-  My One And Only Nipa ❤️
+  My One And Only Nipa ❤️
  </h2>
 
  <p class="description">
-  নতুন বছরের প্রথম আলোটা তোমার জন্য।<br>
-  আমার প্রতিটি আগামীতে তোমাকেই চাই, নিপা
+  নতুন বছরের প্রথম আলোটা তোমার জন্য।<br>
+  আমার প্রতিটি আগামীতে তোমাকেই চাই, নিপা।
  </p>
 
  <div class="countdown">
-  <div class="unit"><span id="days">00</span><small>Days</small></div>
-  <div class="unit"><span id="hours">00</span><small>Hours</small></div>
-  <div class="unit"><span id="minutes">00</span><small>Minutes</small></div>
-  <div class="unit"><span id="seconds">00</span><small>Seconds</small></div>
+  <div class="unit"><span id="days">00</span><small>Days</small></div>
+  <div class="unit"><span id="hours">00</span><small>Hours</small></div>
+  <div class="unit"><span id="minutes">00</span><small>Minutes</small></div>
+  <div class="unit"><span id="seconds">00</span><small>Seconds</small></div>
  </div>
 
  <p id="countText" class="tag">COUNTING DOWN TO 2027</p>
 
 </section>
 
-
-<!-- 3D ORBIT -->
+<!-- 3D ORBIT GALLERY -->
 
 <section class="gallerySection">
 
  <h2 class="heading">Your Little Galaxy 🌌</h2>
 
  <p class="galleryText">
-  আমার পৃথিবীর কেন্দ্রবিন্দু তুমি।<br>
-  আর আমার সব স্মৃতি তোমাকে ঘিরেই।
+  আমার পৃথিবীর কেন্দ্রবিন্দু তুমি।<br>
+  আর আমার সব স্মৃতি তোমাকে ঘিরেই।
  </p>
 
  <div class="orbit">
 
-  <div class="orbitRing"></div>
-  <div class="orbitRing two"></div>
+  <div class="orbitRing"></div>
+  <div class="orbitRing two"></div>
 
-  <div class="orbitCenter">❤️</div>
+  <div class="orbitCenter">❤️</div>
 
-  <div class="orbitItems">
+  <div class="orbitItems">
 
-   <div class="orbitPhoto" onclick="viewPhoto('nipa1.jpg')">
-    <img src="nipa1.jpg" alt="Nipa">
-   </div>
+   <div class="orbitPhoto" onclick="viewPhoto('nipa1.jpg')">
+    <img src="nipa1.jpg" alt="Nipa">
+   </div>
 
-   <div class="orbitPhoto" onclick="viewPhoto('nipa2.jpg')">
-    <img src="nipa2.jpg" alt="Nipa">
-   </div>
+   <div class="orbitPhoto" onclick="viewPhoto('nipa2.jpg')">
+    <img src="nipa2.jpg" alt="Nipa">
+   </div>
 
-   <div class="orbitPhoto" onclick="viewPhoto('nipa3.jpg')">
-    <img src="nipa3.jpg" alt="Nipa">
-   </div>
+   <div class="orbitPhoto" onclick="viewPhoto('nipa3.jpg')">
+    <img src="nipa3.jpg" alt="Nipa">
+   </div>
 
-   <div class="orbitPhoto" onclick="viewPhoto('nipa4.jpg')">
-    <img src="nipa4.jpg" alt="Nipa">
-   </div>
+   <div class="orbitPhoto" onclick="viewPhoto('nipa4.jpg')">
+    <img src="nipa4.jpg" alt="Nipa">
+   </div>
 
-   <div class="orbitPhoto" onclick="viewPhoto('nipa5.jpg')">
-    <img src="nipa5.jpg" alt="Nipa">
-   </div>
+   <div class="orbitPhoto" onclick="viewPhoto('nipa5.jpg')">
+    <img src="nipa5.jpg" alt="Nipa">
+   </div>
 
-   <div class="orbitPhoto" onclick="viewPhoto('nipa6.jpg')">
-    <img src="nipa6.jpg" alt="Nipa">
-   </div>
+   <div class="orbitPhoto" onclick="viewPhoto('nipa6.jpg')">
+    <img src="nipa6.jpg" alt="Nipa">
+   </div>
 
-  </div>
-
+  </div>
  </div>
 
  <p class="tag">SIX MEMORIES • ONE BEAUTIFUL PERSON</p>
 
 </section>
-
 
 <!-- PHOTO MEMORIES -->
 
@@ -588,120 +589,116 @@ footer{
  <h2 class="heading">A Universe Of Memories</h2>
 
  <p class="galleryText">
-  তোমার প্রতিটি ছবি আমার কাছে একেকটা সুন্দর গল্প। ❤️<br>
-  ছবিতে ক্লিক করে বড় করে দেখো।
+  তোমার প্রতিটি ছবি আমার কাছে একেকটা সুন্দর গল্প। ❤️<br>
+  ছবিতে ক্লিক করে বড় করে দেখো।
  </p>
 
  <div class="memories">
 
-  <div class="memory" onclick="viewPhoto('nipa1.jpg')">
-   <img src="nipa1.jpg" alt="Nipa photo 1">
-   <label>My Favorite Person ✨</label>
-  </div>
+  <div class="memory" onclick="viewPhoto('nipa1.jpg')">
+   <img src="nipa1.jpg" alt="Nipa photo 1">
+   <label>My Favorite Person ✨</label>
+  </div>
 
-  <div class="memory" onclick="viewPhoto('nipa2.jpg')">
-   <img src="nipa2.jpg" alt="Nipa photo 2">
-   <label>My Happiness 💜</label>
-  </div>
+  <div class="memory" onclick="viewPhoto('nipa2.jpg')">
+   <img src="nipa2.jpg" alt="Nipa photo 2">
+   <label>My Happiness 💜</label>
+  </div>
 
-  <div class="memory" onclick="viewPhoto('nipa3.jpg')">
-   <img src="nipa3.jpg" alt="Nipa photo 3">
-   <label>Beautiful Memories 🌸</label>
-  </div>
+  <div class="memory" onclick="viewPhoto('nipa3.jpg')">
+   <img src="nipa3.jpg" alt="Nipa photo 3">
+   <label>Beautiful Memories 🌸</label>
+  </div>
 
-  <div class="memory" onclick="viewPhoto('nipa4.jpg')">
-   <img src="nipa4.jpg" alt="Nipa photo 4">
-   <label>My Sunshine ☀️</label>
-  </div>
+  <div class="memory" onclick="viewPhoto('nipa4.jpg')">
+   <img src="nipa4.jpg" alt="Nipa photo 4">
+   <label>My Sunshine ☀️</label>
+  </div>
 
-  <div class="memory" onclick="viewPhoto('nipa5.jpg')">
-   <img src="nipa5.jpg" alt="Nipa photo 5">
-   <label>My Special One ❤️</label>
-  </div>
+  <div class="memory" onclick="viewPhoto('nipa5.jpg')">
+   <img src="nipa5.jpg" alt="Nipa photo 5">
+   <label>My Special One ❤️</label>
+  </div>
 
-  <div class="memory" onclick="viewPhoto('nipa6.jpg')">
-   <img src="nipa6.jpg" alt="Nipa photo 6">
-   <label>My Forever Love 💍</label>
-  </div>
+  <div class="memory" onclick="viewPhoto('nipa6.jpg')">
+   <img src="nipa6.jpg" alt="Nipa photo 6">
+   <label>My Forever Love 💍</label>
+  </div>
 
-  <div class="memory" onclick="viewPhoto('nipa7.jpg')">
-   <img src="nipa7.jpg" alt="Nipa photo 7">
-   <label>My Beautiful World 🌎</label>
-  </div>
+  <div class="memory" onclick="viewPhoto('nipa7.jpg')">
+   <img src="nipa7.jpg" alt="Nipa photo 7">
+   <label>My Beautiful World 🌎</label>
+  </div>
 
-  <div class="memory" onclick="viewPhoto('nipa8.jpg')">
-   <img src="nipa8.jpg" alt="Nipa photo 8">
-   <label>Only You 💖</label>
-  </div>
+  <div class="memory" onclick="viewPhoto('nipa8.jpg')">
+   <img src="nipa8.jpg" alt="Nipa photo 8">
+   <label>Only You 💖</label>
+  </div>
 
  </div>
 
 </section>
 
-
-<!-- LETTER -->
+<!-- LOVE LETTER -->
 
 <section class="screen">
 
  <div class="letter">
 
-  <div class="eyebrow">A MESSAGE FROM MY HEART</div>
+  <div class="eyebrow">A MESSAGE FROM MY HEART</div>
 
-  <h2>Dear Nipa, 💌</h2>
+  <h2>Dear Nipa, 💌</h2>
 
-  <p>
-   নতুন বছরের শুরুতে তোমাকে কিছু কথা বলতে চাই।
-  </p>
+  <p>নতুন বছরের শুরুতে তোমাকে কিছু কথা বলতে চাই।</p>
 
-  <p>
-   জানো, পৃথিবীতে অনেক সুন্দর জিনিস আছে।
-   আকাশের তারা, চাঁদের আলো, ফুলের সৌন্দর্য—
-   কিন্তু আমার কাছে সবচেয়ে সুন্দর অনুভূতিটা হলো
-   তোমাকে আমার জীবনে পাওয়া।
-  </p>
+  <p>
+   জানো, পৃথিবীতে অনেক সুন্দর জিনিস আছে।
+   আকাশের তারা, চাঁদের আলো, ফুলের সৌন্দর্য—
+   কিন্তু আমার কাছে সবচেয়ে সুন্দর অনুভূতিটা হলো
+   তোমাকে আমার জীবনে পাওয়া।
+  </p>
 
-  <p>
-   আমি চাই ২০২৭ তোমার জীবনে অসংখ্য আনন্দ,
-   সফলতা, শান্তি আর সুন্দর মুহূর্ত নিয়ে আসুক।
-  </p>
+  <p>
+   আমি চাই ২০২৭ তোমার জীবনে অসংখ্য আনন্দ,
+   সফলতা, শান্তি আর সুন্দর মুহূর্ত নিয়ে আসুক।
+  </p>
 
-  <p>
-   হয়তো সবসময় তোমার পাশে থাকতে পারি না,
-   কিন্তু আমার প্রতিটি দোয়া আর ভালোবাসায়
-   তুমি সবসময় আছো।
-  </p>
+  <p>
+   হয়তো সবসময় তোমার পাশে থাকতে পারি না,
+   কিন্তু আমার প্রতিটি দোয়া আর ভালোবাসায়
+   তুমি সবসময় আছো।
+  </p>
 
-  <div class="promise">
-   "বছর বদলাবে, সময় বদলাবে,<br>
-   কিন্তু তোমাকে নিয়ে আমার স্বপ্ন বদলাবে না।" ❤️
-  </div>
+  <div class="promise">
+   "বছর বদলাবে, সময় বদলাবে,<br>
+   কিন্তু তোমাকে নিয়ে আমার স্বপ্ন বদলাবে না।" ❤️
+  </div>
 
-  <p>
-   নতুন বছরের প্রতিটি সকালে তোমার হাসি দেখতে চাই।
-   তোমার সাথে আরও হাজারো স্মৃতি তৈরি করতে চাই।
-  </p>
+  <p>
+   নতুন বছরের প্রতিটি সকালে তোমার হাসি দেখতে চাই।
+   তোমার সাথে আরও হাজারো স্মৃতি তৈরি করতে চাই।
+  </p>
 
-  <h2>I Love You, Nipa ❤️</h2>
+  <h2>I Love You, Nipa ❤️</h2>
 
-  <p>Happy New Year 2027, My Love!</p>
+  <p>Happy New Year 2027, My Love!</p>
 
  </div>
 
  <button class="enterBtn" onclick="specialMessage()">
-  ✨ One Last Secret
+  ✨ One Last Secret
  </button>
 
- <div id="secret" style="display:none;max-width:500px;line-height:2;color:#ffd0ee">
-  <h2>My Universe Is You 💜</h2>
-  <p>
-   এই পৃথিবীতে আমার সবচেয়ে সুন্দর গন্তব্য
-   কোনো জায়গা নয়—তুমি।<br>
-   Forever and Always. ❤️
-  </p>
+ <div id="secret" style="display:none;max-width:500px;line-height:2;color:#ffd0ee;margin-top:30px">
+  <h2>My Universe Is You 💜</h2>
+  <p>
+   এই পৃথিবীতে আমার সবচেয়ে সুন্দর গন্তব্য
+   কোনো জায়গা নয়—তুমি।<br>
+   Forever and Always. ❤️
+  </p>
  </div>
 
 </section>
-
 
 <footer>
  MADE WITH LOVE, UNDER A BILLION STARS ✨<br>
@@ -711,33 +708,52 @@ footer{
 
 </div>
 
-
-<!-- IMAGE VIEWER -->
+<!-- PHOTO VIEWER -->
 
 <div class="viewer" id="viewer" onclick="closeViewer()">
- <button class="close">×</button>
+ <button class="close" aria-label="Close">×</button>
  <img id="largePhoto" src="" alt="Nipa full photo">
 </div>
 
+<!-- MUSIC BUTTON -->
 
-<!-- MUSIC -->
+<button class="musicBtn" id="musicBtn" onclick="toggleMusic()">
+ 🎵 Music On
+</button>
 
-<audio id="music1" loop>
+<!-- AUDIO -->
+
+<audio id="music1" loop preload="auto">
  <source src="music1.mp3" type="audio/mpeg">
 </audio>
 
-
 <script>
 
-// ENTER UNIVERSE
+/* ENTER UNIVERSE + START MUSIC */
+
+const music = document.getElementById("music1");
 
 function enterUniverse(){
 
  document.getElementById("intro").style.display="none";
  document.getElementById("main").style.display="block";
 
- const music=document.getElementById("music");
- music.play().catch(()=>{});
+ // Music starts after user click
+ music.volume=0.8;
+
+ music.play().then(()=>{
+
+  document.getElementById("musicBtn").classList.add("show");
+  document.getElementById("musicBtn").innerText="🎵 Music On";
+
+ }).catch(error=>{
+
+  console.log("Music playback error:",error);
+
+  document.getElementById("musicBtn").classList.add("show");
+  document.getElementById("musicBtn").innerText="▶ Play Music";
+
+ });
 
  startFireworks();
 
@@ -745,13 +761,39 @@ function enterUniverse(){
 
 }
 
+/* MUSIC ON / OFF */
 
-// PHOTO VIEWER
+function toggleMusic(){
+
+ const btn=document.getElementById("musicBtn");
+
+ if(music.paused){
+
+  music.play().then(()=>{
+   btn.innerText="🎵 Music On";
+  }).catch(error=>{
+   console.log(error);
+   btn.innerText="▶ Play Music";
+  });
+
+ }else{
+
+  music.pause();
+  btn.innerText="🔇 Music Off";
+
+ }
+
+}
+
+/* PHOTO VIEWER */
 
 function viewPhoto(src){
 
- document.getElementById("largePhoto").src=src;
- document.getElementById("viewer").classList.add("active");
+ const viewer=document.getElementById("viewer");
+ const image=document.getElementById("largePhoto");
+
+ image.src=src;
+ viewer.classList.add("active");
 
 }
 
@@ -761,22 +803,30 @@ function closeViewer(){
 
 }
 
-
-// SECRET
+/* SECRET MESSAGE */
 
 function specialMessage(){
 
- document.getElementById("secret").style.display="block";
+ const secret=document.getElementById("secret");
 
- document.getElementById("secret").scrollIntoView({
-  behavior:"smooth",
-  block:"center"
+ secret.style.display="block";
+
+ secret.scrollIntoView({
+  behavior:"smooth",
+  block:"center"
  });
 
 }
 
+/* CLOSE PHOTO WITH ESCAPE */
 
-// COUNTDOWN
+document.addEventListener("keydown",function(e){
+
+ if(e.key==="Escape")closeViewer();
+
+});
+
+/* COUNTDOWN */
 
 const target=new Date("2027-01-01T00:00:00");
 
@@ -786,35 +836,35 @@ function updateCountdown(){
 
  if(diff<=0){
 
-  ["days","hours","minutes","seconds"].forEach(id=>{
-   document.getElementById(id).innerText="00";
-  });
+  ["days","hours","minutes","seconds"].forEach(id=>{
+   document.getElementById(id).innerText="00";
+  });
 
-  document.getElementById("countText").innerText=
-   "HAPPY NEW YEAR 2027, NIPA! ❤️";
+  document.getElementById("countText").innerText=
+   "HAPPY NEW YEAR 2027, NIPA! ❤️";
 
-  return;
+  return;
+
  }
 
  document.getElementById("days").innerText=
-  Math.floor(diff/86400000);
+  Math.floor(diff/86400000);
 
  document.getElementById("hours").innerText=
-  Math.floor(diff/3600000)%24;
+  Math.floor(diff/3600000)%24;
 
  document.getElementById("minutes").innerText=
-  Math.floor(diff/60000)%60;
+  Math.floor(diff/60000)%60;
 
  document.getElementById("seconds").innerText=
-  Math.floor(diff/1000)%60;
+  Math.floor(diff/1000)%60;
 
 }
 
 updateCountdown();
 setInterval(updateCountdown,1000);
 
-
-// STAR FIELD
+/* STAR FIELD */
 
 const starCanvas=document.getElementById("stars");
 const sctx=starCanvas.getContext("2d");
@@ -827,11 +877,11 @@ function resizeStars(){
  starCanvas.height=innerHeight;
 
  stars=Array.from({length:130},()=>({
-  x:Math.random()*innerWidth,
-  y:Math.random()*innerHeight,
-  r:Math.random()*1.7+.3,
-  a:Math.random(),
-  speed:Math.random()*.015+.003
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*1.7+.3,
+  a:Math.random(),
+  speed:Math.random()*.015+.003
  }));
 
 }
@@ -842,13 +892,15 @@ function drawStars(){
 
  stars.forEach(s=>{
 
-  s.a+=s.speed;
-  let alpha=.35+Math.abs(Math.sin(s.a))*.65;
+  s.a+=s.speed;
 
-  sctx.fillStyle=`rgba(255,230,255,${alpha})`;
-  sctx.beginPath();
-  sctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-  sctx.fill();
+  let alpha=.35+Math.abs(Math.sin(s.a))*.65;
+
+  sctx.fillStyle=`rgba(255,230,255,${alpha})`;
+
+  sctx.beginPath();
+  sctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+  sctx.fill();
 
  });
 
@@ -858,10 +910,10 @@ function drawStars(){
 
 resizeStars();
 drawStars();
-addEventListener("resize",resizeStars);
 
+window.addEventListener("resize",resizeStars);
 
-// FIREWORKS
+/* FIREWORKS */
 
 const fireCanvas=document.getElementById("fireworks");
 const fctx=fireCanvas.getContext("2d");
@@ -877,7 +929,7 @@ function resizeFireworks(){
 }
 
 resizeFireworks();
-addEventListener("resize",resizeFireworks);
+window.addEventListener("resize",resizeFireworks);
 
 function burst(x,y){
 
@@ -885,16 +937,16 @@ function burst(x,y){
 
  for(let i=0;i<65;i++){
 
-  const angle=Math.random()*Math.PI*2;
-  const speed=Math.random()*4+1;
+  const angle=Math.random()*Math.PI*2;
+  const speed=Math.random()*4+1;
 
-  particles.push({
-   x,y,
-   vx:Math.cos(angle)*speed,
-   vy:Math.sin(angle)*speed,
-   life:1,
-   color:colors[Math.floor(Math.random()*colors.length)]
-  });
+  particles.push({
+   x,y,
+   vx:Math.cos(angle)*speed,
+   vy:Math.sin(angle)*speed,
+   life:1,
+   color:colors[Math.floor(Math.random()*colors.length)]
+  });
 
  }
 
@@ -908,18 +960,19 @@ function drawFireworks(){
 
  particles.forEach((p,i)=>{
 
-  p.x+=p.vx;
-  p.y+=p.vy;
-  p.vy+=.025;
-  p.life-=.012;
+  p.x+=p.vx;
+  p.y+=p.vy;
+  p.vy+=.025;
+  p.life-=.012;
 
-  fctx.globalAlpha=Math.max(0,p.life);
-  fctx.fillStyle=p.color;
-  fctx.beginPath();
-  fctx.arc(p.x,p.y,2.2,0,Math.PI*2);
-  fctx.fill();
+  fctx.globalAlpha=Math.max(0,p.life);
+  fctx.fillStyle=p.color;
 
-  if(p.life<=0)particles.splice(i,1);
+  fctx.beginPath();
+  fctx.arc(p.x,p.y,2.2,0,Math.PI*2);
+  fctx.fill();
+
+  if(p.life<=0)particles.splice(i,1);
 
  });
 
@@ -939,14 +992,14 @@ function startFireworks(){
 
  function randomBurst(){
 
-  if(!fireworksRunning)return;
+  if(!fireworksRunning)return;
 
-  burst(
-   Math.random()*innerWidth,
-   Math.random()*innerHeight*.55
-  );
+  burst(
+   Math.random()*innerWidth,
+   Math.random()*innerHeight*.55
+  );
 
-  setTimeout(randomBurst,1400+Math.random()*1300);
+  setTimeout(randomBurst,1400+Math.random()*1300);
 
  }
 
